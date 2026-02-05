@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حقيقي أم مزيف؟</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة البداية -->
+        <div id="startScreen" class="screen active">
+            <div class="logo">
+                <h1>🔍</h1>
+                <h1>حقيقي أم مزيف؟</h1>
+            </div>
+            
+            <div class="description">
+                <p>اختبار قدرتك على التمييز بين الحقيقة والتضليل!</p>
+                <p>سوف نعرض لك مجموعة من الأخبار والصور والمعلومات، وعليك تحديد ما إذا كانت <span class="highlight-real">حقيقية</span> أم <span class="highlight-fake">مزيفة</span>.</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-brain"></i>
+                    <h3>تنمية التفكير النقدي</h3>
+                    <p>تدرب على عدم تصديق كل ما تراه أو تقرأه</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>مكافحة الأخبار الكاذبة</h3>
+                    <p>تعرف على كيفية اكتشاف المعلومات المضللة</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-trophy"></i>
+                    <h3>نظام التقييم والتحدي</h3>
+                    <p>احصل على ألقاب حسب أدائك</p>
+                </div>
+            </div>
+            
+            <div class="difficulty-selector">
+                <h3>اختر مستوى الصعوبة:</h3>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-level="easy">سهل</button>
+                    <button class="difficulty-btn" data-level="medium">متوسط</button>
+                    <button class="difficulty-btn" data-level="hard">صعب</button>
+                </div>
+            </div>
+            
+            <button id="startGame" class="btn-primary">
+                ابدأ اللعبة <i class="fas fa-play"></i>
+            </button>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> كيف تلعب:</h3>
+                <ol>
+                    <li>ستظهر لك حالة (خبر، صورة، أو معلومة)</li>
+                    <li>اختر "حقيقي" إذا كنت تعتقد أنها صحيحة</li>
+                    <li>اختر "مزيف" إذا كنت تعتقد أنها غير صحيحة</li>
+                    <li>ستظهر النتيجة الصحيحة مع تفسير مفيد</li>
+                    <li>احصل على نقاط وتقدم للمستوى التالي!</li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- شاشة اللعبة -->
+        <div id="gameScreen" class="screen">
+            <header class="game-header">
+                <div class="score-container">
+                    <span class="score-label">النقاط:</span>
+                    <span id="score" class="score-value">0</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="currentQuestion">1</span> / <span id="totalQuestions">10</span>
+                    </div>
+                </div>
+                
+                <div class="timer-container">
+                    <i class="fas fa-clock"></i>
+                    <span id="timer">30</span>
+                </div>
+            </header>
+            
+            <main class="game-content">
+                <div id="questionType" class="question-type">
+                    <span id="typeIndicator">خبر</span>
+                </div>
+                
+                <div id="questionContent" class="question-content">
+                    <!-- سيتم تحميل المحتوى هنا ديناميكيًا -->
+                    <p class="loading-text">جاري تحميل السؤال...</p>
+                </div>
+                
+                <div class="question-image-container">
+                    <img id="questionImage" src="" alt="صورة السؤال">
+                </div>
+            </main>
+            
+            <footer class="game-footer">
+                <div class="answer-buttons">
+                    <button id="realBtn" class="answer-btn real-btn">
+                        <i class="fas fa-check-circle"></i> حقيقي
+                    </button>
+                    <button id="fakeBtn" class="answer-btn fake-btn">
+                        <i class="fas fa-times-circle"></i> مزيف
+                    </button>
+                </div>
+                
+                <button id="hintBtn" class="hint-btn">
+                    <i class="fas fa-lightbulb"></i> تلميح
+                </button>
+                
+                <button id="nextBtn" class="next-btn" disabled>
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+            </footer>
+        </div>
+        
+        <!-- شاشة النتيجة -->
+        <div id="resultScreen" class="screen">
+            <div id="resultContent">
+                <div id="correctResult" class="result-message correct">
+                    <h2><i class="fas fa-check-circle"></i> إجابة صحيحة!</h2>
+                    <p>أحسنت! لقد اخترت الإجابة الصحيحة.</p>
+                </div>
+                
+                <div id="wrongResult" class="result-message wrong">
+                    <h2><i class="fas fa-times-circle"></i> إجابة خاطئة!</h2>
+                    <p>للأسف، كانت إجابتك خاطئة.</p>
+                </div>
+                
+                <div class="result-details">
+                    <h3>التفسير:</h3>
+                    <p id="explanationText">هذا النص هو تفسير مفصل حول سبب كون المعلومة حقيقية أو مزيفة.</p>
+                    
+                    <div class="common-mistake">
+                        <h4><i class="fas fa-exclamation-triangle"></i> الخطأ الشائع:</h4>
+                        <p id="commonMistakeText">هذا هو الخطأ الشائع الذي يقع فيه الناس عند تقييم هذه المعلومة.</p>
+                    </div>
+                    
+                    <div class="fact-check-tips">
+                        <h4><i class="fas fa-search"></i> نصائح للتحقق:</h4>
+                        <p id="factCheckTips">نصائح عامة للتحقق من صحة المعلومات المشابهة.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="continueBtn" class="btn-primary">
+                استمر في اللعب <i class="fas fa-forward"></i>
+            </button>
+            
+            <button id="retryBtn" class="btn-secondary">
+                <i class="fas fa-redo"></i> حاول مرة أخرى
+            </button>
+        </div>
+        
+        <!-- شاشة النهاية -->
+        <div id="endScreen" class="screen">
+            <div class="end-container">
+                <div class="rank-icon">
+                    <i id="rankIcon" class="fas fa-user"></i>
+                </div>
+                
+                <h2 id="rankTitle">المحقق المبتدئ</h2>
+                
+                <div class="final-score">
+                    <h3>نتيجتك النهائية:</h3>
+                    <div class="score-display">
+                        <span id="finalScore">0</span> / <span id="maxScore">10</span>
+                    </div>
+                    <div class="score-percentage">
+                        <span id="scorePercentage">0%</span>
+                    </div>
+                </div>
+                
+                <div class="performance-breakdown">
+                    <h3>تحليل أدائك:</h3>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">إجابات صحيحة:</span>
+                        <span id="correctAnswers" class="breakdown-value">0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">إجابات خاطئة:</span>
+                        <span id="wrongAnswers" class="breakdown-value">0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">متوسط وقت الإجابة:</span>
+                        <span id="averageTime" class="breakdown-value">0 ثانية</span>
+                    </div>
+                </div>
+                
+                <div class="rank-description">
+                    <p id="rankDescription">وصف اللقب الذي حصلت عليه بناءً على أدائك</p>
+                </div>
+                
+                <div class="end-buttons">
+                    <button id="playAgainBtn" class="btn-primary">
+                        <i class="fas fa-redo"></i> العب مرة أخرى
+                    </button>
+                    <button id="shareBtn" class="btn-secondary">
+                        <i class="fas fa-share-alt"></i> شارك النتيجة
+                    </button>
+                </div>
+                
+                <div class="improvement-tips">
+                    <h4><i class="fas fa-graduation-cap"></i> نصائح للتحسين:</h4>
+                    <ul id="improvementTips">
+                        <li>تحقق دائمًا من مصدر المعلومة</li>
+                        <li>انتبه للغة العاطفية المبالغ فيها</li>
+                        <li>ابحث عن مصادر متعددة قبل التصديق</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة التلميح -->
+    <div id="hintModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-lightbulb"></i> تلميح</h3>
+                <button id="closeHint" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="hintText">هذا هو نص التلميح الذي سيساعدك في اتخاذ القرار الصحيح.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
